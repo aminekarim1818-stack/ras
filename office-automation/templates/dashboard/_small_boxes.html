@@ -1,0 +1,81 @@
+<div class="row">
+  <div class="col-lg-3 col-6">
+    <div class="small-box text-bg-primary">
+      <div class="inner">
+        <h3>{{ request_count }}</h3>
+
+        <p>کل درخواست‌های من</p>
+      </div>
+
+      <div class="small-box-icon">
+        <i class="bi bi-folder"></i>
+      </div>
+
+      <a href="{% url 'request_list' %}" class="small-box-footer">
+        مشاهده همه
+
+        <i class="bi bi-arrow-left"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-6">
+    <div class="small-box text-bg-success">
+      <div class="inner">
+        <h3>{{ owned_count }}</h3>
+
+        <p>ارجاع شده به من</p>
+      </div>
+
+      <div class="small-box-icon">
+        <i class="bi bi-person-workspace"></i>
+      </div>
+
+      <a href="{% url 'request_list' %}" class="small-box-footer">
+        مشاهده
+
+        <i class="bi bi-arrow-left"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-6">
+    <div class="small-box text-bg-warning">
+      <div class="inner">
+        <h3>{{ pending_count }}</h3>
+
+        <p>در انتظار بررسی</p>
+      </div>
+
+      <div class="small-box-icon">
+        <i class="bi bi-hourglass-split"></i>
+      </div>
+
+      <a href="{% url 'request_list' %}" class="small-box-footer">
+        مشاهده
+
+        <i class="bi bi-arrow-left"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-6">
+    <div class="small-box text-bg-danger">
+      <div class="inner">
+        <h3>{{ notification_count }}</h3>
+
+        <p>اعلان‌های خوانده نشده</p>
+      </div>
+
+      <div class="small-box-icon">
+        <i class="bi bi-bell-fill"></i>
+      </div>
+
+      <a href="{% url 'notification_list' %}" class="small-box-footer">
+        مشاهده
+
+        <i class="bi bi-arrow-left"></i>
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  ارجاع درخواست
+{% endblock %}
+
+{% block content %}
+  <div class="card shadow">
+    <div class="card-header">
+      <h4>ارجاع درخواست</h4>
+    </div>
+
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">{{ form.receiver.label_tag }}
+
+          {{ form.receiver }}</div>
+
+        <div class="mb-3">{{ form.description.label_tag }}
+
+          {{ form.description }}</div>
+
+        <button class="btn btn-primary">ارجاع</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

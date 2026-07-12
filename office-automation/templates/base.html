@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="description" content="سامانه اتوماسیون اداری" />
+
+    <meta name="author" content="Office Automation" />
+
+    <meta name="theme-color" content="#0d6efd" />
+
+    <meta name="color-scheme" content="light dark" />
+
+    <title>
+      {% block title %}
+        {{ SYSTEM_NAME|default:'Office Automation' }}
+      {% endblock %}
+    </title>
+
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" />
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Vazirmatn -->
+
+    <link rel="stylesheet" href="{% static 'fonts/vazirmatn.css' %}" />
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="{% static 'adminlte/plugins/fontawesome-free/css/all.min.css' %}" />
+
+    <!-- Bootstrap -->
+
+    <link rel="stylesheet" href="{% static 'adminlte/plugins/bootstrap/css/bootstrap.min.css' %}" />
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet" href="{% static 'adminlte/plugins/bootstrap-icons/font/bootstrap-icons.css' %}" />
+
+    <!-- OverlayScrollbars -->
+
+    <link rel="stylesheet" href="{% static 'adminlte/plugins/overlayscrollbars/css/OverlayScrollbars.min.css' %}" />
+
+    <!-- AdminLTE -->
+
+    <link rel="stylesheet" href="{% static 'adminlte/css/adminlte.min.css' %}" />
+
+    <!-- Animate.css -->
+
+    <link rel="stylesheet" href="{% static 'plugins/animate/animate.min.css' %}" />
+
+    <!-- Custom -->
+
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}" />
+
+    {% block extra_css %}
+    {% endblock %}
+
+    {% block head %}
+    {% endblock %}
+  </head>
+</html>

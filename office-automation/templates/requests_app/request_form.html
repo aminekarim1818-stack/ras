@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  ثبت درخواست
+{% endblock %}
+
+{% block content %}
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h4>ثبت درخواست جدید</h4>
+    </div>
+
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="mb-3">
+          <label class="form-label">عنوان</label>
+
+          {{ form.title }}
+
+          {{ form.title.errors }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">سفارش دهنده</label>
+
+          {{ form.customer }}
+
+          {{ form.customer.errors }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">شرح درخواست</label>
+
+          {{ form.body }}
+
+          {{ form.body.errors }}
+        </div>
+
+        <div class="text-end">
+          <button type="submit" class="btn btn-success">ذخیره</button>
+
+          <a href="{% url 'dashboard' %}" class="btn btn-secondary">بازگشت</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

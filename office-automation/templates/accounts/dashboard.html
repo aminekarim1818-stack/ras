@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  داشبورد
+{% endblock %}
+
+{% block content %}
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-0">داشبورد</h2>
+
+      <small class="text-muted">
+        خوش آمدید
+        {{ request.user.get_full_name|default:request.user.username }}
+      </small>
+    </div>
+
+    <a href="{% url 'request_create' %}" class="btn btn-primary">+ ثبت درخواست جدید</a>
+  </div>
+
+  <!-- Statistic Cards -->
+
+  <div class="row g-3">
+    <div class="col-xl-3 col-lg-6 col-md-6">
+      <div class="card border-primary shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">درخواست‌های من</h6>
+
+          <h2>{{ my_requests_count }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-6 col-md-6">
+      <div class="card border-success shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">ارجاع‌های جدید</h6>
+
+          <h2>{{ assigned_requests_count }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-6 col-md-6">
+      <div class="card border-warning shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">در حال بررسی</h6>
+
+          <h2>{{ pending_count }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-6 col-md-6">
+      <div class="card border-danger shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">تکمیل شده</h6>
+
+          <h2>{{ completed_count }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Latest Requests -->
+
+  <div class="card shadow-sm mt-4">
+    <div class="card-header d-flex justify-content-between">
+      <strong>آخرین درخواست‌های من</strong>
+
+      <a href="#">مشاهده همه</a>
+    </div>
+
+    <div class="card-body">
+      {% if my_requests %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>عنوان</th>
+
+                <th>ثبت کننده</th>
+
+                <th>تاریخ</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for item in my_requests %}
+                <tr>
+                  <td>
+                    <a href="{% url 'request_detail' item.id %}">{{ item.title }}</a>
+                  </td>
+
+                  <td>{{ item.creator.username }}</td>
+
+                  <td>{{ item.created_at|date:'Y/m/d' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info mb-0">هنوز هیچ درخواستی ثبت نکرده‌اید.</div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

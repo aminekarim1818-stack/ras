@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  درخواست‌های من
+{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>درخواست‌های من</h2>
+
+      <small class="text-muted">فهرست درخواست‌های ثبت شده</small>
+    </div>
+
+    <a href="{% url 'request_create' %}" class="btn btn-primary">+ درخواست جدید</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      {% if requests %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>#</th>
+
+                <th>کد رهگیری</th>
+
+                <th>عنوان</th>
+
+                <th>سفارش دهنده</th>
+
+                <th>وضعیت</th>
+
+                <th>تاریخ ثبت</th>
+
+                <th width="220">عملیات</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for item in requests %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+
+                  <td>
+                    <span class="badge bg-secondary">{{ item.tracking_code }}</span>
+                  </td>
+
+                  <td>{{ item.title }}</td>
+
+                  <td>{{ item.customer }}</td>
+
+                  <td>
+                    <span class="badge bg-primary">{{ item.get_status_display }}</span>
+                  </td>
+
+                  <td>{{ item.created_at|date:'Y/m/d H:i' }}</td>
+
+                  <td>
+                    <a href="{% url 'request_detail' item.pk %}" class="btn btn-info btn-sm">مشاهده</a>
+
+                    <a href="#" class="btn btn-warning btn-sm">ویرایش</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info">هنوز هیچ درخواستی ثبت نشده است.</div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

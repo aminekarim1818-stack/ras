@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h3>اعلان‌ها</h3>
+  <div class="mb-3 text-end">
+    <a href="{% url 'read_all_notifications' %}" class="btn btn-success">خواندن همه اعلان‌ها</a>
+  </div>
+  <div class="list-group">
+    {% for item in notifications %}
+      <a href="{% url 'notification_redirect' item.pk %}" class="list-group-item list-group-item-action">
+        <strong>{{ item.title }}</strong>
+
+        <br />
+
+        {{ item.body }}
+
+        <br />
+
+        <small>{{ item.created_at|date:'Y/m/d H:i' }}</small>
+      </a>
+    {% empty %}
+      <div class="alert alert-info">اعلانی وجود ندارد.</div>
+    {% endfor %}
+  </div>
+{% endblock %}

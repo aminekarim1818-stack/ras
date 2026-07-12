@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  جزئیات درخواست
+{% endblock %}
+
+{% block content %}
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h4>{{ request_obj.title }}</h4>
+    </div>
+
+    <div class="card-body">
+      <table class="table">
+        <tr>
+          <th width="180">کد رهگیری</th>
+
+          <td>{{ request_obj.tracking_code }}</td>
+        </tr>
+
+        <tr>
+          <th>ثبت کننده</th>
+
+          <td>{{ request_obj.creator }}</td>
+        </tr>
+
+        <tr>
+          <th>وضعیت</th>
+
+          <td>{{ request_obj.get_status_display }}</td>
+        </tr>
+
+        <tr>
+          <th>متن درخواست</th>
+
+          <td>{{ request_obj.body|linebreaks }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <br />
+
+  <div class="card">
+    <div class="card-header">پیوست‌ها</div>
+
+    <div class="card-body">
+      {% if attachments %}
+        <table class="table">
+          <thead>
+            <tr>
+              <th>عنوان</th>
+
+              <th>فایل</th>
+
+              <th>بارگذاری کننده</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for item in attachments %}
+              <tr>
+                <td>{{ item.title }}</td>
+
+                <td>
+                  <a href="{{ item.file.url }}">دانلود</a>
+                </td>
+
+                <td>{{ item.uploaded_by }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="alert alert-warning">پیوستی ثبت نشده است.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <br />
+
+  <div class="card">
+    <div class="card-header">افزودن پیوست</div>
+
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn btn-success">بارگذاری فایل</button>
+      </form>
+    </div>
+  </div>
+  <div class="card mt-4">
+    <div class="card-header">تاریخچه گردش کار</div>
+
+    <div class="card-body">
+      {% if timeline %}
+        {% for item in timeline %}
+          <div class="border-bottom pb-3 mb-3">
+            <h6>{{ item.action }}</h6>
+
+            <small class="text-muted">
+              {{ item.user }}
+
+              |
+
+              {{ item.created_at|date:'Y/m/d H:i' }}
+            </small>
+
+            <br />
+
+            وضعیت:
+
+            {{ item.status_before }}
+
+            →
+
+            {{ item.status_after }}
+
+            {% if item.description %}
+              <p class="mt-2">{{ item.description }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="alert alert-secondary">هنوز گردش کاری ثبت نشده است.</div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  عدم دسترسی
+{% endblock %}
+
+{% block content %}
+  <div class="text-center mt-5">
+    <h1 class="display-1 text-danger">403</h1>
+
+    <h3>شما اجازه دسترسی به این صفحه را ندارید.</h3>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-primary mt-3">بازگشت</a>
+  </div>
+{% endblock %}

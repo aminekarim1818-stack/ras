@@ -1,0 +1,49 @@
+<div class="row">
+  <div class="col-md-3 col-sm-6 col-12">
+    <div class="info-box">
+      <span class="info-box-icon text-bg-success shadow-sm"><i class="bi bi-check-circle-fill"></i></span>
+
+      <div class="info-box-content">
+        <span class="info-box-text">تکمیل شده</span>
+
+        <span class="info-box-number">{{ completed_count }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 col-sm-6 col-12">
+    <div class="info-box">
+      <span class="info-box-icon text-bg-warning shadow-sm"><i class="bi bi-diagram-3-fill"></i></span>
+
+      <div class="info-box-content">
+        <span class="info-box-text">گردش‌های فعال</span>
+
+        <span class="info-box-number">{{ workflow_count }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 col-sm-6 col-12">
+    <div class="info-box">
+      <span class="info-box-icon text-bg-info shadow-sm"><i class="bi bi-bell-fill"></i></span>
+
+      <div class="info-box-content">
+        <span class="info-box-text">اعلان‌های خوانده نشده</span>
+
+        <span class="info-box-number">{{ notification_count }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 col-sm-6 col-12">
+    <div class="info-box">
+      <span class="info-box-icon text-bg-danger shadow-sm"><i class="bi bi-clock-history"></i></span>
+
+      <div class="info-box-content">
+        <span class="info-box-text">در انتظار بررسی</span>
+
+        <span class="info-box-number">{{ pending_count }}</span>
+      </div>
+    </div>
+  </div>
+</div>
